@@ -103,6 +103,16 @@ const pageImage = post.data.metaImage || post.data.thumbnail;
                                     })}
                                 </span>
                             )}
+                            {post.data.updatedDate && (
+                                <span class="text-sm" style="color: var(--blog-text-subtle);">
+                                    Atualizado em {new Date(post.data.updatedDate).toLocaleDateString('pt-BR', {
+                                        day: '2-digit',
+                                        month: 'long',
+                                        year: 'numeric',
+                                        timeZone: 'UTC'
+                                    })}
+                                </span>
+                            )}
                             {readingTimeMinutes && readingTimeMinutes > 0 && (
                                 <span class="text-sm" style="color: var(--blog-text-subtle);">
                                     ⏱ {readingTimeMinutes} min de leitura
