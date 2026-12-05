@@ -70,7 +70,7 @@ ${stylesheet}
     const urls: string[] = [];
 
     // Páginas estáticas (apenas páginas legítimas do site)
-    const staticPaths = ['/', '/blog', '/contato'];
+    const staticPaths = ['/', '/blog', '/fale-com-a-isabela'];
     for (const p of staticPaths) {
         urls.push(urlNode(base, p, today));
     }

@@ -12,6 +12,11 @@
       "permanent": true
     },
     {
+      "source": "/contato",
+      "destination": "/fale-com-a-isabela",
+      "permanent": true
+    },
+    {
       "source": "/sobre",
       "destination": "/sobre-a-isabela",
       "permanent": true
