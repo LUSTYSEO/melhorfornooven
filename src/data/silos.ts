@@ -80,6 +80,14 @@ export const PILLARS: Record<string, Pillar> = {
     cta: 'Em dúvida entre as marcas? Veja o',
     exists: true,
   },
+  forno: {
+    slug: 'melhor-forno-eletrico-com-air-fryer',
+    anchor: 'Melhor forno elétrico com air fryer (25 a 47 litros)',
+    blurb: 'Fornos de bancada e de embutir que também fazem a função air fryer.',
+    ctaAnchor: 'comparativo dos fornos elétricos com air fryer',
+    cta: 'Precisa de mais espaço que uma air fryer oven? Veja o',
+    exists: true,
+  },
   receitas: {
     slug: 'receitas-para-air-fryer-oven',
     anchor: 'Receitas para air fryer oven',
@@ -142,6 +150,7 @@ export const SATELLITES: Record<string, string> = {
   'air-fryer-britania-e-boa': 'marcas',
   'air-fryer-wap-e-boa': 'marcas',
   'air-fryer-philips-walita-e-boa': 'marcas',
+  'air-fryer-elgin-e-boa': 'marcas',
   // receitas
   'batata-frita-na-air-fryer-oven': 'receitas',
   'bolo-na-air-fryer-oven': 'receitas',
