@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
+import { estaNoAr } from '../../utils/agendamento';
 import MainLayout from '../../layouts/MainLayout.astro';
 import { getPostUrl, type BlogPermalinkStructure } from '../../utils/blog-permalink';
 
@@ -16,7 +17,7 @@ export async function getStaticPaths() {
 const { author } = Astro.props;
 
 // Fetch all posts by this author
-const allPosts = await getCollection('posts');
+const allPosts = (await getCollection('posts')).filter(estaNoAr);
 const authorPosts = allPosts
   .filter(post => post.data.author === author.id)
   .sort((a, b) => (b.data.publishedDate || '').localeCompare(a.data.publishedDate || ''));

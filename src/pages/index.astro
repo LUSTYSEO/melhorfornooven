@@ -7,6 +7,7 @@
  *   siteMode === 'blog'  → ClassicHome
  */
 import { getCollection, getEntry } from 'astro:content';
+import { estaNoAr } from '../utils/agendamento';
 import { readSingleton } from '../utils/singleton-utils';
 import ClassicHome from '../themes/classic/Home.astro';
 import LocalHome   from '../themes/local/Home.astro';
@@ -29,7 +30,7 @@ const featuredSlugs = [
     'melhor-air-fryer-oven-espeto-giratorio',
 ];
 
-const allPosts = siteMode !== 'local' ? await getCollection('posts') : [];
+const allPosts = siteMode !== 'local' ? (await getCollection('posts')).filter(estaNoAr) : [];
 
 const latestPosts = siteMode !== 'local'
     ? featuredSlugs

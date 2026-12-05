@@ -1,0 +1,49 @@
+# publicar-agendados.yml
+#
+# Publica os posts agendados. O site esconde posts com publishedDate no futuro
+# (src/utils/agendamento.ts). Todo dia, logo depois da meia-noite de Brasília,
+# esta rotina verifica se algum post tem a data de hoje e, se tiver, faz um
+# commit vazio na main. A Vercel reconstrói o site a cada push, e o post entra no ar.
+#
+# Não precisa de nenhum segredo: usa o token automático do próprio GitHub.
+# O commit sai com o mesmo autor do último commit, para a Vercel aceitar o deploy.
+
+name: Publicar posts agendados
+
+on:
+  schedule:
+    # 03:15 UTC = 00:15 em Brasília
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Procurar posts com a data de hoje
+        id: hoje
+        run: |
+          HOJE=$(TZ=America/Sao_Paulo date +%Y-%m-%d)
+          echo "data=$HOJE" >> "$GITHUB_OUTPUT"
+          echo "Hoje em Brasília: $HOJE"
+          POSTS=$(grep -l "^publishedDate: \"\?$HOJE" src/content/posts/*.mdoc || true)
+          if [ -n "$POSTS" ]; then
+            echo "Posts de hoje:"; echo "$POSTS"
+            echo "tem=sim" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nenhum post agendado para hoje."
+            echo "tem=nao" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pedir a reconstrução do site (commit vazio)
+        if: steps.hoje.outputs.tem == 'sim' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git commit --allow-empty -m "publica posts agendados de ${{ steps.hoje.outputs.data }}"
+          git push

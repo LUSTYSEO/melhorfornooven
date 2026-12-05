@@ -4,6 +4,7 @@
  * HTML estático, sem JS (mantém TBT 0). Usa apenas caminhos relativos e nenhum link de afiliado.
  */
 import { getCollection } from 'astro:content';
+import { estaNoAr } from '../utils/agendamento';
 import { HUB, PILLARS, SATELLITES, pillarKeyBySlug, satellitesOf } from '../data/silos';
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 }
 const { slug } = Astro.props;
 
-const posts = await getCollection('posts');
+const posts = (await getCollection('posts')).filter(estaNoAr);
 const titleOf = (s: string) => {
   const p = posts.find((x) => (x.data.slug || x.id) === s);
   return p ? (p.data.metaTitle || p.data.title) : s;

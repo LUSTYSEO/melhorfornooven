@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
+import { estaNoAr } from '../../utils/agendamento';
 import MainLayout from '../../layouts/MainLayout.astro';
 import { getPostUrl, type BlogPermalinkStructure, type BlogUrlPrefix } from '../../utils/blog-permalink';
 
@@ -16,7 +17,7 @@ export async function getStaticPaths() {
 const { category } = Astro.props;
 
 // Buscar e filtrar posts desta categoria
-const allPosts = await getCollection('posts');
+const allPosts = (await getCollection('posts')).filter(estaNoAr);
 const categoryPosts = allPosts
   .filter(post => post.data.category === category.id && post.data.publishedDate)
   .sort((a, b) => new Date(b.data.publishedDate!).getTime() - new Date(a.data.publishedDate!).getTime());

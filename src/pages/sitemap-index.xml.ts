@@ -9,6 +9,7 @@
 
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { estaNoAr } from '../utils/agendamento';
 import { readSiteSettings } from '../utils/read-site-settings';
 import { listLocations } from '../utils/location-utils';
 import { listServices } from '../utils/service-utils';
@@ -76,7 +77,7 @@ ${stylesheet}
 
     // Posts
     try {
-        const posts = await getCollection('posts');
+        const posts = (await getCollection('posts')).filter(estaNoAr);
         const permalinkStructure = (settings.blogPermalinkStructure as BlogPermalinkStructure) || 'postname';
         const urlPrefix = (settings.blogUrlPrefix as BlogUrlPrefix) || 'blog';
         for (const post of posts) {
