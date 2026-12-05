@@ -111,6 +111,7 @@ export const SATELLITES: Record<string, string> = {
   'air-fryer-oven-vale-a-pena': '12l',
   'qual-a-voltagem-da-air-fryer-oven': '12l',
   'air-fryer-oven-digital': '12l',
+  'melhor-air-fryer-oven-16-litros': '12l',
   // espeto giratório
   'como-usar-o-espeto-giratorio-air-fryer-oster': 'espeto',
   'frango-assado-na-air-fryer-oven': 'espeto',
@@ -151,6 +152,8 @@ export const SATELLITES: Record<string, string> = {
   'air-fryer-wap-e-boa': 'marcas',
   'air-fryer-philips-walita-e-boa': 'marcas',
   'air-fryer-elgin-e-boa': 'marcas',
+  // forno elétrico com air fryer
+  'air-fryer-forno-mondial-25l-french-door': 'forno',
   // receitas
   'batata-frita-na-air-fryer-oven': 'receitas',
   'bolo-na-air-fryer-oven': 'receitas',
