@@ -152,8 +152,10 @@ export const SATELLITES: Record<string, string> = {
   'air-fryer-wap-e-boa': 'marcas',
   'air-fryer-philips-walita-e-boa': 'marcas',
   'air-fryer-elgin-e-boa': 'marcas',
+  'air-fryer-oven-britania-11-litros-e-boa': 'marcas',
   // forno elétrico com air fryer
   'air-fryer-forno-mondial-25l-french-door': 'forno',
+  'forno-air-fryer-mueller-e-bom': 'forno',
   // receitas
   'batata-frita-na-air-fryer-oven': 'receitas',
   'bolo-na-air-fryer-oven': 'receitas',
