@@ -5,9 +5,17 @@
  * (.github/workflows/publicar-agendados.yml) reconstrói o site no dia.
  */
 
-/** Data de hoje em Brasília, no formato AAAA-MM-DD. */
+/**
+ * Momento do build, injetado pelo astro.config.mjs. Os posts são páginas estáticas,
+ * mas a home e o sitemap são gerados a cada visita. Se eles usassem a hora da visita,
+ * linkariam o post do dia antes de a página existir (404). Com a data do build,
+ * tudo vira junto, quando o site é reconstruído.
+ */
+declare const __BUILD_TIME__: number;
+
+/** Data do build no fuso de Brasília, no formato AAAA-MM-DD. */
 export function hojeBR(): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date(__BUILD_TIME__));
 }
 
 /** true se o post já pode aparecer no site (sem data ou data até hoje). */

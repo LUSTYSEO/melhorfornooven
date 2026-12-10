@@ -30,6 +30,8 @@ export default defineConfig({
         inlineStylesheets: 'always',
     },
     vite: {
+        // Momento do build: o agendamento usa essa data (ver src/utils/agendamento.ts)
+        define: { __BUILD_TIME__: JSON.stringify(Date.now()) },
         build: {
             cssMinify: 'esbuild',
             cssCodeSplit: true,
