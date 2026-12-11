@@ -113,6 +113,7 @@ export const SATELLITES: Record<string, string> = {
   'air-fryer-oven-digital': '12l',
   'melhor-air-fryer-oven-16-litros': '12l',
   'air-fryer-oven-15-litros': '12l',
+  'tipos-de-air-fryer': '12l',
   // espeto giratório
   'como-usar-o-espeto-giratorio-air-fryer-oster': 'espeto',
   'frango-assado-na-air-fryer-oven': 'espeto',
@@ -140,6 +141,8 @@ export const SATELLITES: Record<string, string> = {
   'forma-de-silicone-para-air-fryer-oven': 'cb',
   'pode-usar-papel-aluminio-air-fryer-oven': 'cb',
   'pode-usar-forma-de-aluminio-na-air-fryer-oven': 'cb',
+  'pode-usar-assadeira-na-air-fryer-oven': 'cb',
+  'air-fryer-oven-que-nao-enferruja': 'cb',
   // Electrolux
   'air-fryer-oven-vermelha': 'electrolux',
   'electrolux-eaf85-ou-eaf90': 'electrolux',
@@ -168,6 +171,7 @@ export const SATELLITES: Record<string, string> = {
   'como-assar-pao-na-air-fryer-oven': 'receitas',
   'legumes-na-air-fryer-oven': 'receitas',
   'peixe-na-air-fryer-oven': 'receitas',
+  'como-desidratar-legumes-na-air-fryer-oven': 'receitas',
 };
 
 export function pillarKeyBySlug(slug: string): string | undefined {
