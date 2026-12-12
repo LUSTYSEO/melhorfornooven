@@ -158,6 +158,7 @@ export const SATELLITES: Record<string, string> = {
   'air-fryer-elgin-e-boa': 'marcas',
   'air-fryer-oven-britania-11-litros-e-boa': 'marcas',
   'air-fryer-oven-itatiaia-12l-e-boa': 'marcas',
+  'air-fryer-oven-mondial-ou-philco': 'marcas',
   // forno elétrico com air fryer
   'air-fryer-forno-mondial-25l-french-door': 'forno',
   'forno-air-fryer-mueller-e-bom': 'forno',
@@ -172,6 +173,7 @@ export const SATELLITES: Record<string, string> = {
   'legumes-na-air-fryer-oven': 'receitas',
   'peixe-na-air-fryer-oven': 'receitas',
   'como-desidratar-legumes-na-air-fryer-oven': 'receitas',
+  'asinha-de-frango-na-air-fryer-oven': 'receitas',
 };
 
 export function pillarKeyBySlug(slug: string): string | undefined {
