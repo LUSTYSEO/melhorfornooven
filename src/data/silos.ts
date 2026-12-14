@@ -100,6 +100,7 @@ export const PILLARS: Record<string, Pillar> = {
 
 /** slug do satélite → chave do pilar */
 export const SATELLITES: Record<string, string> = {
+  'air-fryer-oven-de-presente-de-natal': 'cb',
   // 12 litros
   'tamanhos-de-air-fryer-oven': '12l',
   'medidas-da-air-fryer-oven': '12l',
