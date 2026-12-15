@@ -11,7 +11,6 @@ import { getCollection, getEntry, render } from 'astro:content';
 import BlogPost from '../themes/classic/BlogPost.astro';
 import { readPost } from '../utils/post-utils';
 import { buildPostPath, type BlogPermalinkStructure } from '../utils/blog-permalink';
-import { estaNoAr } from '../utils/agendamento';
 
 export const prerender = true;
 
@@ -21,13 +20,12 @@ export async function getStaticPaths() {
 
   if (prefix !== 'root') return [];
 
-  const posts = (await getCollection('posts')).filter(estaNoAr);
-  const pages = await getCollection('pages');
+  const posts = await getCollection('posts');
   const structure = (settings?.data?.blogPermalinkStructure as BlogPermalinkStructure) || 'postname';
-  const allEntries = [...posts, ...pages];
-  return allEntries.map(entry => ({
-    params: { slug: buildPostPath({ ...entry, data: { ...entry.data, slug: entry.data.slug || entry.id } }, structure) },
-    props: { post: entry },
+
+  return posts.map(post => ({
+    params: { slug: buildPostPath({ ...post, data: { ...post.data, slug: post.data.slug || post.id } }, structure) },
+    props: { post },
   }));
 }
 
