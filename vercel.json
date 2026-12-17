@@ -77,8 +77,8 @@
       "permanent": true
     },
     {
-      "source": "/:slug*/feed",
-      "destination": "/:slug*",
+      "source": "/:slug+/feed",
+      "destination": "/:slug",
       "permanent": true
     }
   ]
