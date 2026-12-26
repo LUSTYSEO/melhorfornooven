@@ -151,6 +151,7 @@ export const SATELLITES: Record<string, string> = {
   'air-fryer-oven-branca': 'marcas',
   'air-fryer-oven-oster': 'marcas',
   'air-fryer-oven-mondial': 'marcas',
+  'air-fryer-oven-mondial-afon-12l-bi-e-boa': 'marcas',
   'air-fryer-oven-philco': 'marcas',
   'air-fryer-oven-philco-pfr2200p-e-boa': 'marcas',
   'air-fryer-britania-e-boa': 'marcas',
