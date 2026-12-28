@@ -8,7 +8,6 @@
  */
 
 import { getCollection, getEntry, render } from 'astro:content';
-import { estaNoAr } from '../../utils/agendamento';
 import BlogPost from '../../themes/classic/BlogPost.astro';
 import { readPost } from '../../utils/post-utils';
 import { buildPostPath, type BlogPermalinkStructure } from '../../utils/blog-permalink';
@@ -16,7 +15,7 @@ import { buildPostPath, type BlogPermalinkStructure } from '../../utils/blog-per
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('posts')).filter(estaNoAr);
+  const posts = await getCollection('posts');
   const settings = await getEntry('siteSettings', 'settings').catch(() => null);
   const structure = (settings?.data?.blogPermalinkStructure as BlogPermalinkStructure) || 'postname';
   const prefix = (settings?.data?.blogUrlPrefix as string) || 'blog';
