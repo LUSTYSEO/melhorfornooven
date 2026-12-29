@@ -141,6 +141,7 @@ export const SATELLITES: Record<string, string> = {
   'kit-acessorios-para-air-fryer-oven': 'cb',
   'forma-de-silicone-para-air-fryer-oven': 'cb',
   'pode-usar-papel-aluminio-air-fryer-oven': 'cb',
+  'pode-usar-papel-manteiga-air-fryer-oven': 'cb',
   'pode-usar-forma-de-aluminio-na-air-fryer-oven': 'cb',
   'pode-usar-assadeira-na-air-fryer-oven': 'cb',
   'air-fryer-oven-que-nao-enferruja': 'cb',
