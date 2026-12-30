@@ -144,6 +144,7 @@ export const SATELLITES: Record<string, string> = {
   'pode-usar-papel-manteiga-air-fryer-oven': 'cb',
   'pode-usar-forma-de-aluminio-na-air-fryer-oven': 'cb',
   'pode-usar-assadeira-na-air-fryer-oven': 'cb',
+  'pode-colocar-vidro-na-air-fryer-oven': 'cb',
   'air-fryer-oven-que-nao-enferruja': 'cb',
   // Electrolux
   'air-fryer-oven-vermelha': 'electrolux',
