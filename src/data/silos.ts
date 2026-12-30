@@ -145,6 +145,7 @@ export const SATELLITES: Record<string, string> = {
   'pode-usar-forma-de-aluminio-na-air-fryer-oven': 'cb',
   'pode-usar-assadeira-na-air-fryer-oven': 'cb',
   'pode-colocar-vidro-na-air-fryer-oven': 'cb',
+  'air-fryer-oven-electrolux-eaf90-e-boa': 'electrolux',
   'air-fryer-oven-que-nao-enferruja': 'cb',
   // Electrolux
   'air-fryer-oven-vermelha': 'electrolux',
@@ -166,6 +167,7 @@ export const SATELLITES: Record<string, string> = {
   // forno elétrico com air fryer
   'air-fryer-forno-mondial-25l-french-door': 'forno',
   'forno-air-fryer-mueller-e-bom': 'forno',
+  'forno-air-fryer-oster-42-litros-e-bom': 'forno',
   // receitas
   'batata-frita-na-air-fryer-oven': 'receitas',
   'bolo-na-air-fryer-oven': 'receitas',
